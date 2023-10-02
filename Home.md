@@ -3,7 +3,7 @@
 <div align="center">
     <p float="left">
         <img src="https://github.com/jakkra/ZSWatch/wiki/images/Home_Title.jpg" width="50.55%" object-fit="cover"/>
-        <img src="images/v3_Complete.jpg" width="35%" object-fit="cover"/>
+        <img src="https://github.com/jakkra/ZSWatch/wiki/images/v3_Complete.jpg" width="35%" object-fit="cover"/>
     </p>
     <sub>
         ZSWatch with dock (left) and v3 (right)
