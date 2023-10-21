@@ -37,7 +37,7 @@ west update
 
 ## Building and Flashing
 
-> **NOTE**  
+> **IMPORTANT**  
 > Due to a bug in nRF Connect VSCode plugin at the moment it's necessary to do the first build using the command line. Afterwards everything can be done withing VSCode in the nRF Connect Plugin.
 
 > **NOTE**  
@@ -75,6 +75,9 @@ From Visual Stuido Code:
 - Make sure you compiled once using command line steps above.
 - Open the `app` folder in Visual Studio Code (important it's the `app` folder) the the nRF Connect plugin will automatically see the app and you should see the build, debug etc. buttons. If not press `Add Folder as Application and pick the app` folder
 
+> ** TIPP**  
+> You can use the `Erase and Flash to Board` option of the nRF Connect plugin next to the `Flash` option to speed up the programming process. This will decrease the time needed for the flash erase from ~32 s to 0.5 s.
+
 ### Build and flash the NET core image
 
 From command line:
@@ -111,6 +114,10 @@ TBD
 ## PCB design
 
 We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
+
+### Recommended KiCad plugins
+
+- [KiBuzzard](https://github.com/gregdavill/KiBuzzard)
 
 ## UI design
 
