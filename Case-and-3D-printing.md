@@ -1,3 +1,11 @@
+# CAD models, 3D printing and mounting
+> **note**  
+> Those instructions are work in progress and not finished.
+>
+
+All CAD and .STL files can be found here: https://github.com/jakkra/ZSWatch-HW/tree/main/cad/case
+
+
 ## 3D printing settings
 * 4 perimieters
 * 0.2 mm layer height
