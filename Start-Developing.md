@@ -36,10 +36,6 @@ west update
 ```
 
 ## Building and Flashing
-
-> **IMPORTANT**  
-> Due to a bug in nRF Connect VSCode plugin at the moment it's necessary to do the first build using the command line. Afterwards everything can be done withing VSCode in the nRF Connect Plugin.
-
 > **NOTE**  
 > Since the nRF5340 is a dual core microcontroller where the second core is designed to serve the Bluetooth Controller, the second image needs to be flashed for BLE operation.
 >
@@ -53,6 +49,18 @@ To be able to build, flash and debug via Visual Studio Code please install [nRF 
 [Here](https://nrfconnect.github.io/vscode-nrf-connect/get_started/build_app_ncs.html) you can also find a manual on how to deal with the nRF Connect extension.
 
 ### Build and flash the APP core image
+From Visual Stuido Code:
+
+- Open the ZSWatch **root** folder in Visual Studio Code, the nRF Connect plugin will then automatically detect the app and it should show under `Applications` in the plugin.
+- Under this application press `Create new build configuration`
+- Select `All boards` and search for `zswatch_nrf5340_cpuapp`
+- Set the field `revision` to `1` or `3` depending on what version of ZSWatch is used.
+- Press `Add fragment` and choose `debug.conf` for development othewrwise use `release.conf`.
+- Press `Build Configuration`
+- You should now see the build, debug etc. buttons.
+
+> ** TIPP**  
+> You can use the `Erase and Flash to Board` option of the nRF Connect plugin next to the `Flash` option to speed up the programming process. This will decrease the time needed for the flash erase from ~32 s to 0.5 s.
 
 From command line:
 
@@ -70,13 +78,6 @@ west build --board zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG="boards/release.
 west flash
 ```
 
-From Visual Stuido Code:
-
-- Make sure you compiled once using command line steps above.
-- Open the `app` folder in Visual Studio Code (important it's the `app` folder) the the nRF Connect plugin will automatically see the app and you should see the build, debug etc. buttons. If not press `Add Folder as Application and pick the app` folder
-
-> ** TIPP**  
-> You can use the `Erase and Flash to Board` option of the nRF Connect plugin next to the `Flash` option to speed up the programming process. This will decrease the time needed for the flash erase from ~32 s to 0.5 s.
 
 ### Build and flash the NET core image
 
