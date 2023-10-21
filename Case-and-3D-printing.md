@@ -18,18 +18,20 @@
 ![image](https://github.com/jakkra/ZSWatch/assets/4318648/300fc017-3bcd-4bd5-a2a8-83c5b7bed864)
 
 ## Post processing
-Left image is the model without supports embedded, the goal is to remove the supports from the right one after print so it matches the left image.
+> **note**  
+> This part may/should be redesigned to not require post processing.
+>
+Right image is the model without supports added, the goal is to remove the supports from the left one after print so it matches the right image.
 ![image](https://github.com/jakkra/ZSWatch/assets/4318648/dffc505c-586d-4c08-ba88-a72bd538c356)
 
 ## Mounting
-
-### Glue the button parts togther using super glue
+Below follows the steps in order to mount ZSWatch
+### Buttons
+Glue the button parts togther using super glue.<br>
 Take note of which side of the case the `button_inner` and `button_innner_angled` are at. Note the small cutout at the antenna.
-
-![image](https://github.com/jakkra/ZSWatch/assets/4318648/2e30e96f-bc1b-48fc-844f-b11d71951ef2)
-***
-Note: Don't mount PCB yet, below image just for understanding of orientation.
-***
+> **note**  
+> Don't mount PCB yet, below image just for understanding of orientation.
+>
 ![image](https://github.com/jakkra/ZSWatch/assets/4318648/4ab73a47-065a-40e7-8ade-706522662aa7)
 
 
