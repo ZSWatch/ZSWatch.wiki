@@ -7,7 +7,7 @@ which can be used by default.
 
 Each app can be enabled / disabled via `ZSWatch` -> `Applications` in `Kconfig`. Please note that specific apps do have specific requirements to get used.
 
-![image](https://github.com/jakkra/ZSWatch/wiki/images/Kconfig-Apps.jpg)
+![image](https://github.com/jakkra/ZSWatch/wiki/images/Apps/Kconfig-Apps.jpg)
 
 ### IAQ app
 
