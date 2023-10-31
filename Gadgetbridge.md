@@ -1,5 +1,9 @@
 # Gadgetbridge
 
+## Introduction
+
+Gadgetbridge is the recommended Android app to connect the ZSWatch with your Android phone.
+
 ## Initial setup
 
 Install the Android app `Gadgetbridge` from the [project page](https://gadgetbridge.org/) or from the [Google Store](https://play.google.com/store/apps/details?id=com.espruino.gadgetbridge.banglejs).

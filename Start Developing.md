@@ -113,7 +113,7 @@ TBD
 
 ## PCB design
 
-We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
+[KiCad 7](https://www.kicad.org/download/) is used for PCB developing and we don´t support other versions. We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
 
 ### Recommended KiCad plugins
 
@@ -124,4 +124,6 @@ We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when work
 We recommend the following tools to design UI elements for the watch:
 
 - [SquareLine Studio](https://squareline.io/)
+- [Figma](https://www.figma.com/)
 - [Image to C converter](https://lvgl.io/tools/imageconverter)
+- [Icon Library](https://www.flaticon.com/)
