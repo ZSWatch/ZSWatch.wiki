@@ -12,6 +12,7 @@
     - [Build and flash the NET core image](#build-and-flash-the-net-core-image)
   - [Running and developing the ZSWatch SW without the actual ZSWatch HW](#running-and-developing-the-zswatch-sw-without-the-actual-zswatch-hw)
   - [PCB design](#pcb-design)
+    - [Recommended KiCad plugins](#recommended-kicad-plugins)
   - [UI design](#ui-design)
 
 ## Setting up the environment
@@ -36,6 +37,7 @@ west update
 ```
 
 ## Building and Flashing
+
 > **NOTE**  
 > Since the nRF5340 is a dual core microcontroller where the second core is designed to serve the Bluetooth Controller, the second image needs to be flashed for BLE operation.
 >
@@ -49,6 +51,7 @@ To be able to build, flash and debug via Visual Studio Code please install [nRF 
 [Here](https://nrfconnect.github.io/vscode-nrf-connect/get_started/build_app_ncs.html) you can also find a manual on how to deal with the nRF Connect extension.
 
 ### Build and flash the APP core image
+
 From Visual Stuido Code:
 
 - Open the ZSWatch **root** folder in Visual Studio Code, the nRF Connect plugin will then automatically detect the app and it should show under `Applications` in the plugin.
@@ -59,7 +62,7 @@ From Visual Stuido Code:
 - Press `Build Configuration`
 - You should now see the build, debug etc. buttons.
 
-> ** TIPP**  
+> **TIPP**  
 > You can use the `Erase and Flash to Board` option of the nRF Connect plugin next to the `Flash` option to speed up the programming process. This will decrease the time needed for the flash erase from ~32 s to 0.5 s.
 
 From command line:
@@ -77,7 +80,6 @@ Example of building for ZSWatch board:
 west build --board zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG="boards/release.conf"
 west flash
 ```
-
 
 ### Build and flash the NET core image
 
@@ -114,7 +116,7 @@ TBD
 
 ## PCB design
 
-[KiCad 7](https://www.kicad.org/download/) is used for PCB developing and we don´t support other versions. We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
+[KiCad 7](https://www.kicad.org/download/) is used for PCB developing and we donï¿½t support other versions. We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
 
 ### Recommended KiCad plugins
 
