@@ -4,6 +4,12 @@
 
 - [Start developing](#start-developing)
   - [Table of Contents](#table-of-contents)
+  - [Recommended tools](#recommended-tools)
+    - [Software development](#software-development)
+      - [Recommended plugins for Visual Studio Code](#recommended-plugins-for-visual-studio-code)
+    - [Hardware development](#hardware-development)
+      - [Recommended plugins for KiCad](#recommended-plugins-for-kicad)
+    - [UI design](#ui-design)
   - [Setting up the environment](#setting-up-the-environment)
   - [Clone the source code](#clone-the-source-code)
   - [Building and Flashing](#building-and-flashing)
@@ -11,9 +17,42 @@
     - [Build and flash the APP core image](#build-and-flash-the-app-core-image)
     - [Build and flash the NET core image](#build-and-flash-the-net-core-image)
   - [Running and developing the ZSWatch SW without the actual ZSWatch HW](#running-and-developing-the-zswatch-sw-without-the-actual-zswatch-hw)
-  - [PCB design](#pcb-design)
-    - [Recommended KiCad plugins](#recommended-kicad-plugins)
-  - [UI design](#ui-design)
+
+## Recommended tools
+
+### Software development
+
+- [Visual Studio Code](https://code.visualstudio.com/download)
+- [Git](https://git-scm.com/downloads)
+
+#### Recommended plugins for Visual Studio Code
+
+- [nRF Connect](https://marketplace.visualstudio.com/items?itemName=nordic-semiconductor.nrf-connect)
+- [Astyle](https://marketplace.visualstudio.com/items?itemName=chiehyu.vscode-astyle)
+- [Todo Tree](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree)
+
+> **NOTE**
+> We recomment to enable the `Format On Save` option in [VS Code](https://stackoverflow.com/questions/39494277/how-do-you-format-code-on-save-in-vs-code) to run `astyle` automatically.
+
+### Hardware development
+
+- [KiCad 7](https://www.kicad.org/download/)
+- [KiCad Parts Library](https://github.com/Kampi/KiCad)
+- [Fusion 360](https://www.autodesk.com/products/fusion-360/personal)
+
+#### Recommended plugins for KiCad
+
+- [KiBuzzard](https://github.com/gregdavill/KiBuzzard)
+
+> **NOTE**  
+> We do not support other versions than KiCad 7!
+
+### UI design
+
+- [SquareLine Studio](https://squareline.io/)
+- [Figma](https://www.figma.com/)
+- [Image to C converter](https://lvgl.io/tools/imageconverter)
+- [Icon Library](https://www.flaticon.com/)
 
 ## Setting up the environment
 
@@ -113,20 +152,3 @@ From Visual Studio Code:
 ## Running and developing the ZSWatch SW without the actual ZSWatch HW
 
 TBD
-
-## PCB design
-
-[KiCad 7](https://www.kicad.org/download/) is used for PCB developing and we don�t support other versions. We recommend using our [KiCad](https://github.com/Kampi/KiCad) library when working on the PCB. The library contains all neccessary symbols, footprints and 3D models.
-
-### Recommended KiCad plugins
-
-- [KiBuzzard](https://github.com/gregdavill/KiBuzzard)
-
-## UI design
-
-We recommend the following tools to design UI elements for the watch:
-
-- [SquareLine Studio](https://squareline.io/)
-- [Figma](https://www.figma.com/)
-- [Image to C converter](https://lvgl.io/tools/imageconverter)
-- [Icon Library](https://www.flaticon.com/)
