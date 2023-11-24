@@ -21,7 +21,7 @@ You need to download and install the following tools for the build environment:
 
 - [SEGGER J-Link](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
 - [nRF Command Line Tools](https://www.nordicsemi.com/Products/Development-tools/nrf-command-line-tools/download)
-- [Zephyr](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
+- [Zephyr/nRF Connect](https://developer.nordicsemi.com/nRF_Connect_SDK/doc/2.5.0/nrf/installation.html)
 
 > **NOTE**  
 > At this point it's not possible to use nRF Connect SDK as features and fixes not yet released in NCS are needed to build ZSWatch SW.
