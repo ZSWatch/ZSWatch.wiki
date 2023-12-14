@@ -1,6 +1,7 @@
 # Start developing
-This page is a port of https://github.com/jakkra/ZSWatch/blob/main/GETTING_STARTED.md
-It's not done yet, but this will be the place for instructions later.
+
+> [!NOTE]
+This page is not done yet, but this will be the place for getting started later.
 If information here is lacking, go to https://github.com/jakkra/ZSWatch/blob/main/GETTING_STARTED.md.
 
 ## Table of Contents
