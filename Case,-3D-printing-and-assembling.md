@@ -1,9 +1,30 @@
-# CAD models and 3D printing
+# Case, 3D printing and assembling
+
+> [!CAUTION]
+> The magnetic dock connector and cable are custom and cannot be bought online. I may be able to ship you a pair however.
+> To use the PCB without this connector a low profile pin header can be used.
+> Remember to manually modify the bottom case part according to dimensions of the pin header.
+> - If you find a good low profile pin header let me know and I'll update the documentation and CAD to work with it.
+
+> [!WARNING]
+> - Carefully read through and make sure you understand before starting.
+> - Don't use too much force, but some may be needed. Be smart and apply force on save locations.
+> - The screen is the most fragile part, the rest can stand quite a bit.
 
 > [!NOTE]
 > Those instructions are work in progress and not finished.
+> Please suggest improvements.
 
 All CAD and .STL files can be found [here](https://github.com/jakkra/ZSWatch-HW/tree/main/cad/case)
+
+## What's needed
+
+- 4x M2 threaded inserts [For example](https://www.amazon.se/gp/product/B0BG16KFTM/ref=ppx_yo_dt_b_asin_title_o03_s01?ie=UTF8&th=1)
+- 4x M2 screws [For example](https://www.amazon.se/gp/product/B09PDPGYWC/ref=ppx_yo_dt_b_asin_title_o03_s00?ie=UTF8&th=1)
+- Soldering iron
+- Tweezer
+- Sharp knife (to clean off supports)
+
 
 ## 3D printing settings
 
@@ -50,13 +71,11 @@ Remove this small edge manually after printing.
 > [!WARNING] 
 > - Before assembling make sure that the display fits easily in the hole in the top case part. The display shall sink down into the big hole.
 > - Make sure that the top part and bottom parts fit together.
+> - Make sure PCB dock connector goes through the hole in the bottom part easily.
 > - Make sure M2 screws fit through the holes on the bottom part. If not use a 2 mm drill to make the holes slighty larger.
 
-> [!NOTE]
-> - Insert the M2 threaded inserts using soldering iron.
-<p float="left">
-<img src="https://github.com/jakkra/ZSWatch/assets/4318648/d5569e75-e883-4611-a051-319512e1df95" width="50%">
-</p>
+> [!IMPORTANT] 
+> - If some steps above fails, either use a tool to make more room in the 3D print or adjust your printing settings and tolerances.
 
 # Preparing the PCB
 > [!NOTE]
@@ -100,6 +119,12 @@ Remove this small edge manually after printing.
 
 ## Mounting
 Below follows the steps in order to mount ZSWatch.
+
+> [!NOTE]
+> - Insert the M2 threaded inserts using soldering iron.
+<p float="left">
+<img src="https://github.com/jakkra/ZSWatch/assets/4318648/d5569e75-e883-4611-a051-319512e1df95" width="50%">
+</p>
 
 ### Buttons
 
