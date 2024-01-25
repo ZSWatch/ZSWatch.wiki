@@ -13,7 +13,6 @@ If information here is lacking, go to https://github.com/jakkra/ZSWatch/blob/mai
   - [Building and Flashing](#building-and-flashing)
     - [Installing the nRF Connect extension for Visual Studio Code](#installing-the-nrf-connect-extension-for-visual-studio-code)
     - [Build and flash the APP core image](#build-and-flash-the-app-core-image)
-    - [Build and flash the NET core image](#build-and-flash-the-net-core-image)
   - [Running and developing the ZSWatch SW without the actual ZSWatch HW](#running-and-developing-the-zswatch-sw-without-the-actual-zswatch-hw)
   - [PCB design](#pcb-design)
     - [Recommended KiCad plugins](#recommended-kicad-plugins)
@@ -42,13 +41,6 @@ west update
 
 ## Building and Flashing
 
-> **NOTE**  
-> Since the nRF5340 is a dual core microcontroller where the second core is designed to serve the Bluetooth Controller, the second image needs to be flashed for BLE operation.
->
-> If you are building with Zephyr you need in addition manually compile and flash the `zephyr/samples/bluetooth/hci_rpmsg` sample and flash that to the NET core.
->
-> For convenience there is uploaded a pre-compiled [hex image for NET CPU](app/child_image/GENERATED_CP_NETWORK_merged_domains.hex) if you don't want to recompile it yourself. Please check [Build and flash the NET core image](#build-and-flash-the-net-core-image) to see how it can be flashed to the MCU.
-
 ### Installing the nRF Connect extension for Visual Studio Code
 
 To be able to build, flash and debug via Visual Studio Code please install [nRF Connect for VS Code Extension Pack](https://marketplace.visualstudio.com/items?itemName=nordic-semiconductor.nrf-connect-extension-pack).
@@ -74,7 +66,7 @@ From command line:
 - Set the field `revision` in  `zswatch_nrf5340_cpuapp@<revision>` to `1` or `3` depending on what version of ZSWatch is used
 
 > **NOTE**  
-> If your watch is built before Aug. 1 2023 it's revision `1`, otherwise revision `3`.
+> If your watch is built before Aug. 1 2023 it's revision `1`, otherwise revision `3` or later.
 
 - Replace `release.conf` with `debug.conf` if the build is for development.
 
@@ -84,35 +76,6 @@ Example of building for ZSWatch board:
 west build --board zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG="boards/release.conf"
 west flash
 ```
-
-### Build and flash the NET core image
-
-From command line:
-
-- Navigate to `zephyr/samples/bluetooth/hci_rpmsg`
-- Build it by using
-
-```sh
-west build --board zswatch_nrf5340_cpunet@3 -- -DBOARD_ROOT=<ZSWatch_ROOT>/app -DOVERLAY_CONFIG=nrf5340_cpunet_df-bt_ll_sw_split.conf
-```
-
-- Flash it usiing `nrfjprog`
-
-```sh
-nrfjprog -f NRF53 --coprocessor CP_NETWORK --program app/child_image/GENERATED_CP_NETWORK_merged_domains.hex --chiperase
-```
-
-> **NOTE**  
-> This only needs to be done once, unless you do a full erase or recover of the nRF5340, which you typically don't do.
-
-From Visual Studio Code:
-
-- Add `zephyr/samples/bluetooth/hci_rpmsg` as an application
-- Select `zswatch_nrf5340_cpunet` as board (Visual Studio Code should pick this one up automatically if you added the ZSWatch application earlier)
-- Set revision depending on what version of ZSWatch is used
-- Press `Add Fragment` under the `Kconfig fragments` field and select the `nrf5340_cpunet_df-bt_ll_sw_split.conf`
-- Save it my clicking `Build Configuration`
-- Run a build and flash the compiled firmware
 
 ## Running and developing the ZSWatch SW without the actual ZSWatch HW
 
