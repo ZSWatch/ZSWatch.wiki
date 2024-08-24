@@ -1,9 +1,5 @@
 # Start developing
 
-> [!NOTE]
-This page is not done yet, but this will be the place for getting started later.
-If information here is lacking, go to https://github.com/jakkra/ZSWatch/blob/main/GETTING_STARTED.md.
-
 ## Table of Contents
 
 - [Start developing](#start-developing)
