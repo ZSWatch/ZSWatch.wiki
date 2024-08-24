@@ -28,6 +28,7 @@
     - [Native Posix + dev-kit dongle](#native-posix--dev-kit-dongle)
       - [Preparation](#preparation-1)
     - [nRF5340 dev kit](#nrf5340-dev-kit)
+  - [Web Dashboard](#web-dashboard)
 
 ## Recommended tools
 
@@ -219,6 +220,7 @@ Depending on preference and available hardware, three options can be chosen:
 - [Native Posix](#native-posix)
 - [Native Posix + dev kit dongle](#native-posix--dev-kit-dongle)
 - [nRF5340 dev kit](#nrf5340-dev-kit)
+- [Web Dashboard](#web-dashboard)
 
 ### Native Posix
 
@@ -306,7 +308,7 @@ Next follow the [Preparation](#preparation) to install the `Display driver` emul
 
 This is possible, what you need is a [nRF5340-DK](https://www.digikey.se/en/products/detail/nordic-semiconductor-asa/NRF5340-DK/13544603) (or EVK-NORA-B1) and a breakout of the screen I use [https://www.waveshare.com/1.28inch-touch-lcd.htm](https://www.waveshare.com/1.28inch-touch-lcd.htm).
 
-You may also add _any_ of the sensors on the ZSWatch, Sparkfun for example have them all:
+You may also add *any* of the sensors on the ZSWatch, Sparkfun for example have them all:
 
 - [BMI270](https://www.sparkfun.com/products/17353)
 - [BME688](https://www.sparkfun.com/products/19096)
@@ -315,4 +317,6 @@ You may also add _any_ of the sensors on the ZSWatch, Sparkfun for example have 
 
 When using the nRF5340-DK all you need to do is to replace `zswatch_nrf5340_cpuapp` with `nrf5340dk_nrf5340_cpuapp` as the board in the compiling instructions above. You may also need to tweak the pin assignment in [app/boards/nrf5340dk_nrf5340_cpuapp.overlay](app/boards/nrf5340dk_nrf5340_cpuapp.overlay) for your needs.
 
+## Web Dashboard
 
+Visit [ZSWatch WebDashboard](https://jakkra.github.io/ZSWatch-Web-Dashboard) to connect and view sensor data in a browser that supports Web Bluetooth ([Source code](https://github.com/jakkra/ZSWatch-Web-Dashboard)).
