@@ -183,7 +183,7 @@ From Visual Studio Code:
 Example of building for ZSWatch board:
 
 ```sh
-west build --board zswatch_nrf5340_cpuapp@5 -- -DOVERLAY_CONFIG="boards/release.conf"
+west build app --build-dir zswatch_nrf5340_cpuapp@3_debug -p -b zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG=boards/debug.conf -DEXTRA_CONF_FILE="boards/bsec.conf" -DBOARD_ROOT=${PWD}/app
 west flash
 ```
 
