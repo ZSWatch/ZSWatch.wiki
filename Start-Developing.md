@@ -1,5 +1,3 @@
-# Start developing
-
 ## Recommended tools
 
 ### Software development
