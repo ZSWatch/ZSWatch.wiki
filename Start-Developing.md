@@ -1,34 +1,5 @@
 # Start developing
 
-## Table of Contents
-
-- [Start developing](#start-developing)
-  - [Table of Contents](#table-of-contents)
-  - [Recommended tools](#recommended-tools)
-    - [Software development](#software-development)
-      - [Recommended plugins for Visual Studio Code](#recommended-plugins-for-visual-studio-code)
-    - [Hardware development](#hardware-development)
-      - [Recommended plugins for KiCad](#recommended-plugins-for-kicad)
-    - [UI design](#ui-design)
-  - [Setting up the environment](#setting-up-the-environment)
-  - [Clone the source code](#clone-the-source-code)
-  - [Building and Flashing](#building-and-flashing)
-    - [Using the nRF Connect extension for VSCode](#using-the-nrf-connect-extension-for-vscode)
-      - [Installing the nRF Connect extension for Visual Studio Code](#installing-the-nrf-connect-extension-for-visual-studio-code)
-      - [Build and flash the FW](#build-and-flash-the-fw)
-    - [Using the command line](#using-the-command-line)
-  - [Use Bosch BSEC2](#use-bosch-bsec2)
-  - [Getting image resources into the watch](#getting-image-resources-into-the-watch)
-  - [Running and developing the ZSWatch SW without the actual ZSWatch HW](#running-and-developing-the-zswatch-sw-without-the-actual-zswatch-hw)
-    - [Native Posix](#native-posix)
-      - [Preparation](#preparation)
-      - [Running ZSWatch app](#running-zswatch-app)
-      - [Tips](#tips)
-    - [Native Posix + dev-kit dongle](#native-posix--dev-kit-dongle)
-      - [Preparation](#preparation-1)
-    - [nRF5340 dev kit](#nrf5340-dev-kit)
-  - [Web Dashboard](#web-dashboard)
-
 ## Recommended tools
 
 ### Software development
