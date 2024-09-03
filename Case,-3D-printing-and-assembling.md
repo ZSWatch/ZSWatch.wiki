@@ -8,7 +8,7 @@
 
 > [!WARNING]
 > - Carefully read through and make sure you understand before starting.
-> - Don't use too much force, but some may be needed. Be smart and apply force on save locations.
+> - Don't use too much force, but some may be needed. Be smart and apply force on safe locations.
 > - The screen is the most fragile part, the rest can stand quite a bit.
 
 > [!NOTE]
