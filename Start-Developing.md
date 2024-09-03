@@ -15,8 +15,7 @@
   - [Building and Flashing](#building-and-flashing)
     - [Using the nRF Connect extension for VSCode](#using-the-nrf-connect-extension-for-vscode)
       - [Installing the nRF Connect extension for Visual Studio Code](#installing-the-nrf-connect-extension-for-visual-studio-code)
-      - [Build and flash the APP core image](#build-and-flash-the-app-core-image)
-      - [Build and flash the NET core image](#build-and-flash-the-net-core-image)
+      - [Build and flash the FW](#build-and-flash-the-fw)
     - [Using the command line](#using-the-command-line)
   - [Use Bosch BSEC2](#use-bosch-bsec2)
   - [Getting image resources into the watch](#getting-image-resources-into-the-watch)
@@ -74,11 +73,6 @@ You need to download and install the following tools for the build environment:
 
 - [SEGGER J-Link](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
 - [nRF Command Line Tools](https://www.nordicsemi.com/Products/Development-tools/nrf-command-line-tools/download)
-- [Zephyr](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
-
-> **NOTE**
->
-> At this point it's not possible to use nRF Connect SDK as features and fixes not yet released in NCS are needed to build ZSWatch SW.
 
 ## Clone the source code
 
@@ -94,16 +88,8 @@ west update
 
 There are two approaches to deal with Zephyr based projects:
 
-- [Using the nRF Connect extension for VSCode](#using-the-nrf-connect-extension-for-vscode)
-- [Using the command line](#using-the-command-line)
-
-> **NOTE**
->
-> Since the nRF5340 is a dual core microcontroller where the second core is designed to serve the Bluetooth Controller, the second image needs to be flashed for BLE operation.
->
-> If you are building with Zephyr you need in addition manually compile and flash the `zephyr/samples/bluetooth/hci_rpmsg` sample and flash that to the NET core.
->
-> For convenience there is uploaded a pre-compiled [hex image for NET CPU](app/child_image/GENERATED_CP_NETWORK_merged_domains.hex) if you don't want to recompile it yourself. Please check [Build and flash the NET core image](#build-and-flash-the-net-core-image) to see how it can be flashed to the MCU.
+- Using the nRF Connect extension for VSCode (Recommended)
+- Using the command line
 
 ### Using the nRF Connect extension for VSCode
 
@@ -112,15 +98,17 @@ There are two approaches to deal with Zephyr based projects:
 To be able to build, flash and debug via Visual Studio Code please install [nRF Connect for VS Code Extension Pack](https://marketplace.visualstudio.com/items?itemName=nordic-semiconductor.nrf-connect-extension-pack).
 [Here](https://nrfconnect.github.io/vscode-nrf-connect/get_started/build_app_ncs.html) you can also find a manual on how to deal with the nRF Connect extension.
 
-#### Build and flash the APP core image
+For full instructions see here, watch the video: https://www.nordicsemi.com/Products/Development-software/nRF-Connect-SDK/GetStarted#infotabs
 
-From Visual Stuido Code:
+*Don't forget installng the toolchain in the VSCode nRF Conncet Plugin as shown in the video.*
+
+#### Compile
 
 - Open the ZSWatch **root** folder in Visual Studio Code, the nRF Connect plugin will then automatically detect the app and it should show under `Applications` in the plugin.
 - Under this application press `Create new build configuration`
 - Select `All boards` and search for `zswatch_nrf5340_cpuapp`
-- Set the field `revision` to `1` or `3` depending on what version of ZSWatch is used.
-- Press `Add fragment` and choose `debug.conf` for development othewrwise use `release.conf`.
+- Set the field `revision` to `4` etc. depending on what version of ZSWatch is used.
+- Press `Add fragment` and choose `debug.conf` for development otherwise use `release.conf`.
 - Press `Build Configuration`
 - You should now see the build, debug etc. buttons.
 
@@ -128,62 +116,20 @@ From Visual Stuido Code:
 >
 > You can use the `Erase and Flash to Board` option of the nRF Connect plugin next to the `Flash` option to speed up the programming process. This will decrease the time needed for the flash erase from ~32 s to 0.5 s.
 
-From command line:
+### Using the command line
 
 - Set the field `revision` in  `zswatch_nrf5340_cpuapp@<revision>` to `1` or `3` depending on what version of ZSWatch is used
 
 > **NOTE**
 >
-> If your watch is built before Aug. 1 2023 it's revision `1`, otherwise revision `3`.
+> If your watch is built before Aug. 1 2023 it's revision `1`, otherwise revision `3` or higher.
 
 - Replace `release.conf` with `debug.conf` if the build is for development.
 
 Example of building for ZSWatch board:
 
 ```sh
-west build --board zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG="boards/release.conf"
-west flash
-```
-
-#### Build and flash the NET core image
-
-From command line:
-
-- Navigate to `zephyr/samples/bluetooth/hci_rpmsg`
-- Build it by using
-
-```sh
-west build --board zswatch_nrf5340_cpunet@3 -- -DBOARD_ROOT=<ZSWatch_ROOT>/app -DOVERLAY_CONFIG=nrf5340_cpunet_df-bt_ll_sw_split.conf
-```
-
-- Flash it usiing `nrfjprog`
-
-```sh
-nrfjprog -f NRF53 --coprocessor CP_NETWORK --program app/child_image/GENERATED_CP_NETWORK_merged_domains.hex --chiperase
-```
-
-> **NOTE**
->
-> This only needs to be done once, unless you do a full erase or recover of the nRF5340, which you typically don't do.
-
-From Visual Studio Code:
-
-- Add `zephyr/samples/bluetooth/hci_rpmsg` as an application
-- Select `zswatch_nrf5340_cpunet` as board (Visual Studio Code should pick this one up automatically if you added the ZSWatch application earlier)
-- Set revision depending on what version of ZSWatch is used
-- Press `Add Fragment` under the `Kconfig fragments` field and select the `nrf5340_cpunet_df-bt_ll_sw_split.conf`
-- Save it my clicking `Build Configuration`
-- Run a build and flash the compiled firmware
-
-### Using the command line
-
-- Set `revision` in `zswatch_nrf5340_cpuapp@\<revision\>` to `1` or `5` depending on what version of ZSWatch is used. If your watch is built before Aug. 1 2023 it's revision `1`, otherwise revision `3` or later.
-- Replace `release.conf` with `debug.conf` if the build is for development.
-
-Example of building for ZSWatch board:
-
-```sh
-west build app --build-dir zswatch_nrf5340_cpuapp@3_debug -p -b zswatch_nrf5340_cpuapp@3 -- -DOVERLAY_CONFIG=boards/debug.conf -DEXTRA_CONF_FILE="boards/bsec.conf" -DBOARD_ROOT=${PWD}/app
+west build app -p -b zswatch_nrf5340_cpuapp@5 -- -DOVERLAY_CONFIG=boards/release.conf -DBOARD_ROOT=${PWD}/app
 west flash
 ```
 
@@ -197,12 +143,7 @@ west config manifest.group-filter +bsec2
 west update
 ```
 
-To enable the feature add below to `prj.conf` or build with `boards/bsec.conf` or use Kconfig to enable it.
-
-```sh
-CONFIG_BME680=n
-CONFIG_EXTERNAL_USE_BOSCH_BSEC=y
-```
+To enable the feature build with `boards/bsec.conf` by adding it to the "Build Configuration" in VSCode plugin or on command line by appending `-DEXTRA_CONF_FILE="boards/bsec.conf"`
 
 ## Getting image resources into the watch
 
@@ -211,7 +152,7 @@ Many images and icons are placed in external flash and not uploaded when flashin
 - Open VSCode
 - `Ctrl` + `shift` + `P`
 - Run task `Upload Raw FS`
-- Or run `west upload_fs`
+- Or run `west upload_fs` from command line.
 
 ## Running and developing the ZSWatch SW without the actual ZSWatch HW
 
@@ -257,7 +198,7 @@ If you want to be able to debug:
 sudo gdb -ex=r --args build/zephyr/zephyr.exe --bt-dev=hci<hci index>
 ```
 
-or add below in your `.vscode/launch.json`
+or add below in your `.vscode/launch.json`. Make sure the path to `zephyr.exe` matches your build folder name for `native_posix` build.
 
 ```sh
 {
