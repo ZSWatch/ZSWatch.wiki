@@ -11,6 +11,7 @@
       - [`west` not found after following the installation guide from Zephyr](#west-not-found-after-following-the-installation-guide-from-zephyr)
       - [No connection with J-Link possible in Dev-Container](#no-connection-with-j-link-possible-in-dev-container)
       - [`Module pylink has no attribute JLink` when running `west upload_fs`](#module-pylink-has-no-attribute-jlink-when-running-west-upload_fs)
+      - [Error on SDL_Init when executing POSIX](#error-on-sdl_init-when-executing-posix)
   - [Additional references](#additional-references)
 
 ## Debugging crashes
@@ -75,6 +76,21 @@ A wrong Python module is installed. Please run
 ```sh
 pip uninstall pylink
 pip install pylink-square
+```
+
+### Error on SDL_Init when executing POSIX
+
+If you get this output
+
+```sh
+error: XDG_RUNTIME_DIR not set in the environment.
+Error on SDL_Init (No available video device)
+```` 
+
+run the `sudo` command with the `-E` parameter
+
+```sh
+sudo -E ./build/zephyr/zephyr.exe --bt-dev=<hci index>
 ```
 
 ## Additional references
