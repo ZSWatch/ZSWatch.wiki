@@ -47,6 +47,7 @@ You need to download and install the following tools for the build environment:
 
 ```sh
 git clone https://github.com/jakkra/ZSWatch.git
+cd ZSWatch
 git submodule update --init --recursive
 cd app
 west init -l .
