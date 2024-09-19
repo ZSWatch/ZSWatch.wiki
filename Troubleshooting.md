@@ -48,6 +48,7 @@ Set the group policies to allow the execution of local scripts when using Window
 
 1. Open a new console and check it again to make sure that the environment variables are correctly loaded
 2. If Python is installed on the system partition you need to install `west` by calling `pip3 install west` instead of `pip3 install -U west`
+3. Run `sudo ln -s $HOME/.local/bin/west /bin/west` to link west to your `PATH`
 
 #### No connection with J-Link possible in Dev-Container
 
