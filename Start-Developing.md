@@ -88,7 +88,7 @@ For full instructions see here, watch the video: https://www.nordicsemi.com/Prod
 
 ### Using the command line
 
-- Set the field `revision` in  `zswatch_nrf5340_cpuapp@<revision>` to `1` or `3` depending on what version of ZSWatch is used
+- Set the field `revision` in  `zswatch@<revision>/nrf5340/cpuapp` to `5` or another depending on what version of ZSWatch is used.
 
 > **NOTE**
 >
@@ -99,7 +99,7 @@ For full instructions see here, watch the video: https://www.nordicsemi.com/Prod
 Example of building for ZSWatch board:
 
 ```sh
-west build app -p -b zswatch_nrf5340_cpuapp@5 -- -DOVERLAY_CONFIG=boards/release.conf -DBOARD_ROOT=${PWD}/app
+west build app -p -b zswatch@5/nrf5340/cpuapp -- -DOVERLAY_CONFIG=boards/release.conf -DBOARD_ROOT=${PWD}/app
 west flash
 ```
 
@@ -155,7 +155,7 @@ To build ZSWatch application for native posix simply run:
 
 ```sh
 cd <ZSWatch path>/app
-west build -b native_posix
+west build -b native_posix/native
 sudo btmgmt --index <hci index> power off
 sudo ./build/zephyr/zephyr.exe --bt-dev=hci<hci_index>
 ```
@@ -226,7 +226,7 @@ You may also add *any* of the sensors on the ZSWatch, Sparkfun for example have 
 - [BMP581](https://www.sparkfun.com/products/20170)
 - [LIS2MDL](https://www.sparkfun.com/products/19851)
 
-When using the nRF5340-DK all you need to do is to replace `zswatch_nrf5340_cpuapp` with `nrf5340dk_nrf5340_cpuapp` as the board in the compiling instructions above. You may also need to tweak the pin assignment in [app/boards/nrf5340dk_nrf5340_cpuapp.overlay](app/boards/nrf5340dk_nrf5340_cpuapp.overlay) for your needs.
+When using the nRF5340-DK all you need to do is to replace `zswatch@5/nrf5340/cpuapp` with `nrf5340dk/nrf5340/cpuapp` as the board in the compiling instructions above. You may also need to tweak the pin assignment in [app/boards/nrf5340dk_nrf5340_cpuapp.overlay](app/boards/nrf5340dk_nrf5340_cpuapp.overlay) for your needs.
 
 ## Web Dashboard
 
