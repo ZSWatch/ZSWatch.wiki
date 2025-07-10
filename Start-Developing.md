@@ -149,6 +149,14 @@ export PKG_CONFIG_PATH=/usr/lib/i386-linux-gnu/pkgconfig
 To execute ZSWatch application on native posix fist make sure that you have [required](https://docs.zephyrproject.org/latest/connectivity/bluetooth/bluetooth-tools.html#using-bluez-with-zephyr) version of linux kernel and BlueZ.
 Find a HCI index on your host using: `sudo hcitool dev` this is needed later. Usually `hci0` for internal and `hci1` fo external HCI.
 
+Make `btmgt` work without sudo:
+```sh
+sudo apt-get install libcap2-bin
+sudo setcap 'cap_net_raw,cap_net_admin+eip' $(which btmgmt)
+```
+Very it working by running `btmgmt info`
+
+
 #### Running ZSWatch app
 
 To build ZSWatch application for native posix simply run:
