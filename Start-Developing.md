@@ -165,7 +165,7 @@ To build ZSWatch application for native posix simply run:
 cd <ZSWatch path>/app
 west build -b native_posix/native
 sudo btmgmt --index <hci index> power off
-sudo ./build/zephyr/zephyr.exe --bt-dev=hci<hci_index>
+sudo ./build/app/zephyr/zephyr.exe --bt-dev=hci<hci_index>
 ```
 
 #### Tips
