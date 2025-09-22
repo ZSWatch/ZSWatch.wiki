@@ -1,3 +1,5 @@
+# NOTE: Some of this information is outdated and is being moved to https://zswatch.dev/docs/category/development
+
 ## Recommended tools
 
 ### Software development
