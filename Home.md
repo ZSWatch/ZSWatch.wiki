@@ -2,8 +2,8 @@
 
 <div align="center">
     <p float="left">
-        <img src="https://github.com/jakkra/ZSWatch/wiki/images/Home_Title.jpg" width="50.55%" object-fit="cover"/>
-        <img src="https://github.com/jakkra/ZSWatch/wiki/images/v3_Complete.jpg" width="35%" object-fit="cover"/>
+        <img src="https://github.com/zswatch/ZSWatch/wiki/images/Home_Title.jpg" width="50.55%" object-fit="cover"/>
+        <img src="https://github.com/zswatch/ZSWatch/wiki/images/v3_Complete.jpg" width="35%" object-fit="cover"/>
     </p>
     <sub>
         ZSWatch with dock (left) and v3 (right)
@@ -11,7 +11,7 @@
 </div>
 <br/>
 
-The place where you can find all the information about the [ZSWatch](https://github.com/jakkra/ZSWatch).
+The place where you can find all the information about the [ZSWatch](https://github.com/zswatch/ZSWatch).
 
 ## Maintainer
 

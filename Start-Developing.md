@@ -48,7 +48,7 @@ You need to download and install the following tools for the build environment:
 ## Clone the source code
 
 ```sh
-git clone https://github.com/jakkra/ZSWatch.git
+git clone https://github.com/zswatch/ZSWatch.git
 cd ZSWatch
 git submodule update --init --recursive
 west init -l app
@@ -239,4 +239,4 @@ When using the nRF5340-DK all you need to do is to replace `zswatch@5/nrf5340/cp
 
 ## Web Dashboard
 
-Visit [ZSWatch WebDashboard](https://jakkra.github.io/ZSWatch-Web-Dashboard) to connect and view sensor data in a browser that supports Web Bluetooth ([Source code](https://github.com/jakkra/ZSWatch-Web-Dashboard)).
+Visit [ZSWatch WebDashboard](https://jakkra.github.io/ZSWatch-Web-Dashboard) to connect and view sensor data in a browser that supports Web Bluetooth ([Source code](https://github.com/zswatch/ZSWatch-Web-Dashboard)).
