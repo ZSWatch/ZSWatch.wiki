@@ -2,7 +2,7 @@
 
 **The Wiki is moved to** https://zswatch.dev/docs/
 
-Information on this Wiki is not up to date.
+**Information on this Wiki is not up to date and only kept to support older hardware variants**
 
 ## Maintainer
 
