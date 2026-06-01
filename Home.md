@@ -1,6 +1,6 @@
 # ZSWatch wiki
 
-**The Wiki is moved to** https://zswatch.dev/docs/
+**The Wiki is moved to** https://zswatch.dev/docs/intro
 
 **Information on this Wiki is not up to date and only kept to support older hardware variants**
 
